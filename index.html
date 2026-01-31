@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Geografis - Panjang Utara</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-primary-gradient shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="bi bi-geo-alt-fill me-2"></i>Panjang Utara
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#mitigasi">Mitigasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#peta-analisis">Peta Data</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeri">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#anggota">Tim KKN</a></li>
+                </ul>
+                <button class="btn btn-sm btn-light ms-lg-3 rounded-circle" onclick="toggleTheme()" title="Ganti Mode">
+                    <i id="theme-icon-nav" class="bi bi-moon-stars-fill text-primary"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-header text-center text-white d-flex align-items-center">
+        <div class="container mt-5">
+            <img src="logo kkn panjang.png" alt="Logo KKN" class="header-logo img-fluid mb-4 shadow-sm rounded-circle">
+            <h1 class="display-4 fw-bold mb-2">Peta Integrasi Panjang Utara</h1>
+            <p class="lead opacity-75 mb-4">Sistem Informasi Spasial & Mitigasi Bencana Terpadu</p>
+            <a href="#peta-analisis" class="btn btn-light btn-lg rounded-pill px-4 fw-bold text-primary shadow-sm">
+                Jelajahi Peta <i class="bi bi-arrow-down-circle ms-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="row justify-content-center mt-n5 position-relative" style="z-index: 2;">
+            <div class="col-md-8 col-lg-6">
+                <div class="card border-0 shadow-lg bg-white rounded-4 overflow-hidden weather-card">
+                    <div class="card-body p-4 d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-uppercase fw-bold opacity-75 mb-1"><i class="bi bi-geo-alt-fill"></i> Panjang, B. Lampung</h6>
+                            <h2 class="display-4 fw-bold mb-0" id="temp-display">--°C</h2>
+                            <p class="mb-0 fw-bold" id="weather-desc">Memuat Cuaca...</p>
+                        </div>
+                        <div class="weather-icon display-1">
+                            <i id="weather-icon" class="bi bi-cloud-sun"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mitigasi" class="scroll-offset"></div>
+        <section class="info-section reveal pt-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center mb-4">
+                    <h2 class="fw-bold">Panduan Mitigasi Bencana</h2>
+                    <p class="text-muted">Langkah keselamatan penting untuk wilayah pesisir.</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion shadow-sm" id="accordionMitigasi">
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <i class="bi bi-water me-2 text-primary"></i> Siaga Banjir Rob / Pasang Air Laut
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionMitigasi">
+                                <div class="accordion-body bg-light-subtle">
+                                    <ul class="mb-0">
+                                        <li>Amankan dokumen penting ke tempat tinggi.</li>
+                                        <li>Matikan aliran listrik untuk cegah korsleting.</li>
+                                        <li>Pantau info pasang surut air laut dari BMKG.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 mb-3 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="bi bi-activity me-2 text-danger"></i> Evakuasi Gempa Bumi
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionMitigasi">
+                                <div class="accordion-body bg-light-subtle">
+                                    <ul class="mb-0">
+                                        <li>Jauhi kaca, tiang listrik, dan bangunan tinggi.</li>
+                                        <li>Jika di dalam rumah: Drop, Cover, Hold On (Berlindung di bawah meja).</li>
+                                        <li>Menuju titik kumpul (Zona Hijau) setelah guncangan berhenti.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 rounded-3 overflow-hidden shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="bi bi-fire me-2 text-warning"></i> Penanganan Kebakaran
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionMitigasi">
+                                <div class="accordion-body bg-light-subtle">
+                                    <ul class="mb-0">
+                                        <li>Segera evakuasi keluarga keluar rumah.</li>
+                                        <li>Gunakan kain basah untuk menutup hidung/mulut.</li>
+                                        <li>Hubungi Pemadam Kebakaran (113).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5 border-primary opacity-25">
+
+        <div id="peta-analisis" class="scroll-offset"></div>
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-11">
+                <div class="map-container shadow-lg" id="mapWrapper">
+                    <img src="Peta Integrasi Panjang Utara ll (1).png" alt="Peta Panjang Utara" class="img-fluid main-map" id="mapImg">
+                    <div class="overlay-hint">🔍 Klik gambar untuk Zoom</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section reveal">
+            <div class="row justify-content-center">
+                <div class="col-md-11 text-center">
+                    <h2 class="fw-bold mb-4">Analisis Geografis & Kerawanan Bencana</h2>
+                    <hr class="mx-auto border-primary border-3 opacity-100 mb-4" style="width: 80px;">
+                    <div class="text-description text-start text-md-center px-lg-5">
+                        <p class="fs-5 mb-4">
+                            Peta Integrasi Kelurahan Panjang Utara ini dikembangkan sebagai instrumen mitigasi bencana yang komprehensif, dirancang khusus untuk memetakan tingkat risiko di wilayah pesisir Bandar Lampung. Berdasarkan survei lapangan dan analisis data spasial oleh tim <strong>KKN Panjang Utara 2</strong>, wilayah ini memiliki dinamika geografis yang memerlukan perhatian khusus.
+                        </p>
+                        <p class="fs-5">
+                            Peta ini menggunakan klasifikasi standar: <strong>Zona Aman</strong> (Hijau), <strong>Zona Rawan</strong> (Kuning), dan <strong>Zona Bahaya</strong> (Merah). Seluruh titik koordinat fasilitas publik telah dipetakan menggunakan sistem referensi <strong>WGS 84 (EPSG:4326)</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 reveal">
+            <h3 class="fw-bold mb-4 border-start border-primary border-4 ps-3">Keterangan Peta & Simbol</h3>
+            <div class="row g-4" id="symbol-list"></div>
+        </section>
+
+        <section class="row g-4 mb-5 reveal">
+            <div class="col-md-6">
+                <div class="card card-custom h-100 p-4 shadow-sm border-0">
+                    <h4 class="fw-bold mb-4">Detail Teknis</h4>
+                    <ul class="list-unstyled mb-0 text-muted">
+                        <li class="mb-3 d-flex align-items-center"><span class="fs-5 me-3">📏</span> <strong>Skala:</strong>   1:20.000</li>
+                        <li class="mb-3 d-flex align-items-center"><span class="fs-5 me-3">🌐</span> <strong>Proyeksi:</strong>   Geografis (WGS 84)</li>
+                        <li class="d-flex align-items-center"><span class="fs-5 me-3">📅</span> <strong>Tahun Pembuatan:</strong>   2026</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-custom h-100 p-4 shadow-sm border-0 border-top border-primary border-4">
+                    <h4 class="fw-bold mb-3">Informasi Pelaksana</h4>
+                    <p class="mb-2"><strong>Penyusun Utama:</strong> KKN Panjang Utara 2</p>
+                    <p class="mb-4 text-primary fw-bold">Tim KKN Panjang Utara 2</p>
+                    <p class="small text-muted mb-0">Program literasi bencana dan digitalisasi data kelurahan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 reveal">
+            <h3 class="fw-bold mb-4 border-start border-danger border-4 ps-3">Fasilitas Publik Terdata</h3>
+            <div class="row g-3" id="facility-list"></div>
+        </section>
+
+        <div id="galeri" class="scroll-offset"></div>
+        <section class="reveal my-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Galeri Kegiatan</h2>
+                <p class="text-muted">Dokumentasi Program Kerja KKN Panjang Utara 2</p>
+                <hr class="mx-auto border-primary border-3 opacity-100" style="width: 60px;">
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan1.jpeg" alt="Kegiatan 1" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan2.JPG" alt="Kegiatan 2" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan3.JPG" alt="Kegiatan 3" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan4.JPG" alt="Kegiatan 4" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan5.JPG" alt="Kegiatan 5" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan6.JPG" alt="Kegiatan 6" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan7.JPG" alt="Kegiatan 7" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item rounded-4 overflow-hidden shadow-sm h-100">
+                        <img src="kegiatan8.JPG" alt="Kegiatan 8" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="anggota" class="scroll-offset"></div>
+        <section class="reveal my-5 pt-4 bg-light-subtle p-5 rounded-4 border">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Anggota KKN Panjang Utara 2</h2>
+                <p class="text-muted">Mahasiswa KKN Periode I Universitas Lampung 2026</p>
+                <hr class="mx-auto border-primary border-3 opacity-100" style="width: 60px;">
+            </div>
+            <div class="row g-4 justify-content-center" id="member-list">
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="footer-section pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-md-7">
+                    <h5 class="fw-bold mb-3">Peta Lokasi</h5>
+                    <div class="ratio ratio-21x9 rounded-4 overflow-hidden shadow-lg border">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15886.536735164132!2d105.3093282!3d-5.4746328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e40d048d4239f67%3A0xc682245b78d229e6!2sPanjang%20Utara%2C%20Kec.%20Panjang%2C%20Kota%20Bandar%20Lampung%2C%20Lampung!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-md-5 text-md-end d-flex flex-column justify-content-center ps-md-5">
+                    <h5 class="fw-bold mb-2">Kontak Kelurahan</h5>
+                    <p class="opacity-75 mb-3">Kecamatan Panjang, Bandar Lampung<br>Provinsi Lampung</p>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold small text-uppercase mb-2 opacity-50">Ikuti Kami:</h6>
+                        <a href="https://www.instagram.com/kknpanjangutara2.26?igsh=MWdnc2s3bW52bnVubw%3D%3D&utm_source=qr" target="_blank" class="btn btn-ig btn-sm text-white mb-2 me-1">
+                            <i class="bi bi-instagram me-1"></i> Instagram
+                        </a>
+                        <a href="https://www.tiktok.com/@kknpanjangutara2.26?_r=1&_t=ZS-93WYaVM97qf" target="_blank" class="btn btn-tiktok btn-sm text-white mb-2">
+                            <i class="bi bi-tiktok me-1"></i> TikTok
+                        </a>
+                    </div>
+                    
+                    <div><span class="badge bg-primary px-3 py-2 rounded-pill">KKN Panjang Utara 2</span></div>
+                </div>
+            </div>
+            <hr class="opacity-25 mt-5">
+            <p class="text-center opacity-50 small mb-0">© 2026 Universitas Lampung. Dikembangkan oleh KKN Panjang Utara 2</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
